@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>ArtDesc</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #faf8f3;
+  --bg2: #ffffff;
+  --bg3: #e8f5ee;
+  --bg4: #d4eddf;
+  --surface: #ffffff;
+  --border: #e2e8e4;
+  --accent: #1a6b4a;
+  --accent2: #2a8f65;
+  --accent-dim: rgba(26,107,74,0.12);
+  --accent-dim2: rgba(26,107,74,0.06);
+  --text: #1a1a1a;
+  --text2: #6b7280;
+  --text3: #9ca3af;
+  --green: #1a6b4a;
+  --green-dim: rgba(26,107,74,0.12);
+  --red: #c0392b;
+  --red-dim: rgba(192,57,43,0.1);
+  --r: 20px;
+  --r2: 14px;
+  --r3: 10px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bot: env(safe-area-inset-bottom, 0px);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color: transparent; }
+
+html { height: 100%; }
+
+body {
+  font-family: 'Sora', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  max-width: 430px;
+  margin: 0 auto;
+  position: relative;
+  overflow-x: hidden;
+}
+
+
+/* ── APP HEADER ── */
+.app-header {
+  padding: 6px 20px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(250,248,243,0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  position: sticky;
+  top: 0;
+  z-index: 199;
+  border-bottom: 1px solid var(--border);
+}
+.app-title {
+  font-family: 'Fraunces', serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.5px;
+}
+.app-title span { color: var(--accent); }
+.header-actions { display: flex; gap: 8px; align-items: center; }
+.icon-btn {
+  width: 36px; height: 36px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s;
+  color: var(--text2);
+  font-size: 0.9rem;
+  position: relative;
+}
+.icon-btn:active { transform: scale(0.93); background: var(--bg4); }
+.key-indicator {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--red);
+  position: absolute;
+  top: -2px; right: -2px;
+  border: 1.5px solid var(--bg);
+  transition: background 0.3s;
+}
+.key-indicator.ok { background: var(--green); }
+
+/* ── PAGES ── */
+.page { display: none; animation: fadeUp 0.25s ease; }
+.page.active { display: block; }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── BOTTOM TAB BAR ── */
+.tab-bar {
+  position: fixed;
+  bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 100%; max-width: 430px;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-top: 1px solid var(--border);
+  display: flex;
+  padding-bottom: var(--safe-bot);
+  z-index: 300;
+}
+.tab-btn {
+  flex: 1;
+  display: flex; flex-direction: column;
+  align-items: center; gap: 3px;
+  padding: 10px 0 8px;
+  border: none; background: none;
+  cursor: pointer;
+  color: var(--text3);
+  font-family: 'Sora', sans-serif;
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  transition: color 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+.tab-btn svg { width: 24px; height: 24px; transition: transform 0.2s; }
+.tab-btn.active { color: var(--accent); }
+.tab-btn.active svg { transform: scale(1.1); }
+.tab-pill {
+  width: 4px; height: 4px;
+  border-radius: 2px;
+  background: var(--accent);
+  opacity: 0;
+  transition: opacity 0.2s, width 0.2s;
+  margin-top: -1px;
+}
+.tab-btn.active .tab-pill { opacity: 1; width: 16px; }
+
+.pb { padding-bottom: calc(80px + var(--safe-bot)); }
+
+/* ── HOME PAGE ── */
+.hero-section {
+  padding: 24px 20px 0;
+}
+.hero-greeting {
+  font-size: 0.75rem;
+  color: var(--accent);
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.hero-title {
+  font-family: 'Fraunces', serif;
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+  margin-bottom: 8px;
+}
+.hero-sub {
+  font-size: 0.82rem;
+  color: var(--text2);
+  line-height: 1.6;
+  margin-bottom: 22px;
+}
+
+/* ── UPLOAD ZONE ── */
+.upload-zone {
+  margin: 0 20px;
+  border: 1.5px dashed rgba(200,169,110,0.3);
+  border-radius: var(--r);
+  background: var(--accent-dim2);
+  padding: 28px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.upload-zone::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(200,169,110,0.06), transparent 70%);
+}
+.upload-zone:active, .upload-zone.dragover {
+  border-color: var(--accent);
+  background: var(--accent-dim);
+}
+.upload-zone-icon {
+  width: 56px; height: 56px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  border-radius: 18px;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 14px;
+  box-shadow: 0 8px 24px rgba(26,107,74,0.25);
+}
+.upload-zone-icon svg { width: 28px; height: 28px; fill: #0e0e11; }
+.upload-zone h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+.upload-zone p { font-size: 0.78rem; color: var(--text2); }
+.home-preview {
+  width: 100%; max-height: 220px;
+  object-fit: contain;
+  border-radius: var(--r2);
+  margin-bottom: 14px;
+  display: none;
+}
+
+/* ── PRIMARY BUTTON ── */
+.primary-btn {
+  display: flex; align-items: center; justify-content: center;
+  gap: 8px;
+  width: calc(100% - 40px);
+  margin: 14px 20px 0;
+  padding: 16px;
+  background: var(--accent);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--r2);
+  font-family: 'Sora', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: -0.2px;
+  box-shadow: 0 8px 24px rgba(26,107,74,0.2);
+}
+.primary-btn:active { transform: scale(0.97); box-shadow: 0 4px 12px rgba(26,107,74,0.15); }
+.primary-btn:disabled { background: var(--bg3); color: var(--text3); box-shadow: none; cursor: not-allowed; }
+.primary-btn svg { width: 18px; height: 18px; }
+
+.secondary-btn {
+  display: flex; align-items: center; justify-content: center;
+  gap: 8px;
+  width: calc(100% - 40px);
+  margin: 10px 20px 0;
+  padding: 15px;
+  background: var(--bg3);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--r2);
+  font-family: 'Sora', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.secondary-btn:active { background: var(--bg4); }
+
+/* ── SECTION LABELS ── */
+.section-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  padding: 20px 20px 10px;
+}
+
+/* ── ART LIST ── */
+.art-feed { padding: 0 12px 4px; display: flex; flex-direction: column; gap: 2px; }
+.art-row {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 10px;
+  border-radius: var(--r2);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.art-row:active { background: var(--bg3); }
+.art-row-thumb {
+  width: 50px; height: 50px;
+  border-radius: 12px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: var(--bg3);
+}
+.art-row-info { flex: 1; min-width: 0; }
+.art-row-name {
+  font-family: 'Fraunces', serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  color: var(--text);
+}
+.art-row-meta { font-size: 0.72rem; color: var(--text2); margin-top: 2px; }
+.art-row-chevron {
+  color: var(--text3);
+  font-size: 1.1rem;
+  font-weight: 300;
+}
+.divider { height: 1px; background: var(--border); margin: 0 20px; }
+
+/* ── UPLOAD PAGE ── */
+.upload-page { padding: 16px 20px; display: flex; flex-direction: column; gap: 14px; }
+.page-section-title {
+  font-family: 'Fraunces', serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  padding: 8px 0 4px;
+}
+
+.seg-control {
+  display: flex;
+  background: var(--bg3);
+  border-radius: 12px;
+  padding: 3px;
+  gap: 2px;
+}
+.seg-btn {
+  flex: 1;
+  padding: 8px 4px;
+  border: none;
+  border-radius: 9px;
+  background: none;
+  color: var(--text2);
+  font-family: 'Sora', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.18s;
+  text-align: center;
+}
+.seg-btn.active {
+  background: var(--bg);
+  color: var(--text);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+
+.preview-zone {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  min-height: 200px;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.2s;
+  position: relative;
+}
+.preview-zone:active { border-color: var(--accent); }
+.preview-zone img { max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 18px; }
+.preview-empty {
+  text-align: center;
+  color: var(--text3);
+  padding: 24px;
+}
+.preview-empty-icon {
+  width: 48px; height: 48px;
+  margin: 0 auto 10px;
+  background: var(--bg4);
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+}
+.preview-empty-icon svg { width: 24px; height: 24px; fill: var(--text3); }
+.preview-empty p { font-size: 0.82rem; line-height: 1.5; }
+.preview-empty p strong { color: var(--text2); display: block; font-size: 0.88rem; margin-bottom: 2px; }
+
+.url-field {
+  width: 100%;
+  padding: 14px 16px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--r2);
+  color: var(--text);
+  font-family: 'Sora', sans-serif;
+  font-size: 0.88rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.url-field::placeholder { color: var(--text3); }
+.url-field:focus { border-color: var(--accent); }
+
+.error-banner {
+  background: var(--red-dim);
+  border: 1px solid rgba(224,92,92,0.25);
+  border-radius: var(--r2);
+  padding: 12px 14px;
+  font-size: 0.82rem;
+  color: #f07070;
+  line-height: 1.5;
+  display: none;
+}
+
+/* ── RESULT PAGE ── */
+.result-hero {
+  position: relative;
+  background: var(--bg2);
+  overflow: hidden;
+}
+.result-hero-img {
+  width: 100%;
+  max-height: 420px;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  background: #f0f0ec;
+}
+.result-hero-overlay {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  background: linear-gradient(to top, var(--bg) 0%, transparent 60%);
+  height: 60px;
+}
+.result-hero-badge {
+  position: absolute;
+  top: 14px; right: 14px;
+  background: rgba(14,14,17,0.8);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 5px 10px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.5px;
+}
+
+.result-body { padding: 0 20px; }
+.result-main-title {
+  font-family: 'Fraunces', serif;
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+  margin-top: -8px;
+  margin-bottom: 4px;
+}
+.result-artist-line {
+  font-size: 0.82rem;
+  color: var(--text2);
+  margin-bottom: 20px;
+}
+.result-artist-line span { color: var(--accent); font-weight: 500; }
+
+.info-chips {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  margin-bottom: 20px;
+}
+.info-chip {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 6px 12px;
+  display: flex; flex-direction: column;
+  min-width: 0;
+}
+.info-chip .chip-label { font-size: 0.62rem; color: var(--text3); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 2px; }
+.info-chip .chip-val { font-size: 0.82rem; font-weight: 500; color: var(--text); white-space: nowrap; }
+
+.result-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 16px;
+  margin-bottom: 10px;
+}
+.result-card-label {
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+.result-card-text {
+  font-size: 0.88rem;
+  color: var(--text2);
+  line-height: 1.65;
+}
+.tags-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.app-tag {
+  background: var(--accent-dim);
+  color: var(--accent);
+  border: 1px solid rgba(26,107,74,0.2);
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+.conf-row { display: flex; align-items: center; gap: 12px; }
+.conf-num {
+  font-family: 'Fraunces', serif;
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: -1px;
+  flex-shrink: 0;
+}
+.conf-bar-wrap { flex: 1; }
+.conf-bar {
+  height: 6px;
+  background: var(--bg4);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 4px;
+}
+.conf-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  border-radius: 3px;
+  transition: width 1.2s cubic-bezier(0.34,1.56,0.64,1);
+}
+.conf-label { font-size: 0.7rem; color: var(--text3); }
+
+/* ── HISTORY PAGE ── */
+.history-page { padding: 0; }
+.history-hero-section { padding: 16px 20px 20px; }
+.history-header-title {
+  font-family: 'Fraunces', serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  margin-bottom: 4px;
+}
+.history-sub { font-size: 0.8rem; color: var(--text2); }
+.history-feed { padding: 0 12px 4px; display: flex; flex-direction: column; gap: 2px; }
+.history-row {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px;
+  border-radius: var(--r2);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.history-row:active { background: var(--bg3); }
+.history-thumb {
+  width: 56px; height: 56px;
+  border-radius: 14px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: var(--bg3);
+}
+.history-info { flex: 1; min-width: 0; }
+.history-name {
+  font-family: 'Fraunces', serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.history-meta { font-size: 0.72rem; color: var(--text2); margin-top: 2px; }
+.history-date { font-size: 0.68rem; color: var(--text3); margin-top: 3px; }
+.history-badge {
+  background: var(--accent-dim);
+  color: var(--accent);
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 3px 7px;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+.empty-view {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text3);
+}
+.empty-icon { font-size: 3rem; margin-bottom: 12px; }
+.empty-view p { font-size: 0.85rem; line-height: 1.6; color: var(--text2); }
+
+/* ── LOADING OVERLAY ── */
+.loading-overlay {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(250,248,243,0.97);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  z-index: 500;
+  align-items: center; justify-content: center;
+  flex-direction: column;
+}
+.loading-overlay.show { display: flex; }
+.loading-ring {
+  width: 64px; height: 64px;
+  border: 3px solid var(--bg4);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+  margin-bottom: 24px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading-title {
+  font-family: 'Fraunces', serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 6px;
+  letter-spacing: -0.3px;
+}
+.loading-sub { font-size: 0.8rem; color: var(--text2); margin-bottom: 32px; }
+.loading-steps { display: flex; flex-direction: column; gap: 10px; min-width: 200px; }
+.lstep {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 0.8rem; color: var(--text3);
+  transition: color 0.3s;
+}
+.lstep.done { color: var(--text); }
+.lstep-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--bg4);
+  flex-shrink: 0;
+  transition: background 0.3s, box-shadow 0.3s;
+}
+.lstep.done .lstep-dot {
+  background: var(--accent);
+  box-shadow: 0 0 8px rgba(200,169,110,0.5);
+}
+
+/* ── API KEY MODAL ── */
+.modal-backdrop {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.4);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 600;
+  align-items: flex-end; justify-content: center;
+}
+.modal-backdrop.show { display: flex; }
+.bottom-sheet {
+  background: #ffffff;
+  border-radius: 24px 24px 0 0;
+  padding: 0 0 calc(var(--safe-bot) + 20px);
+  width: 100%; max-width: 430px;
+  animation: sheetUp 0.3s cubic-bezier(0.34,1.2,0.64,1);
+}
+@keyframes sheetUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+.sheet-handle {
+  width: 36px; height: 4px;
+  background: var(--bg4);
+  border-radius: 2px;
+  margin: 12px auto 0;
+}
+.sheet-header {
+  padding: 18px 20px 4px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 20px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.sheet-title {
+  font-family: 'Fraunces', serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+.sheet-close {
+  width: 30px; height: 30px;
+  background: var(--bg3);
+  border: none; border-radius: 50%;
+  color: var(--text2);
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.sheet-body { padding: 0 20px; }
+.sheet-desc { font-size: 0.83rem; color: var(--text2); line-height: 1.6; margin-bottom: 16px; }
+.key-input-wrap { position: relative; margin-bottom: 10px; }
+.key-input {
+  width: 100%;
+  padding: 14px 44px 14px 16px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--r2);
+  color: var(--text);
+  font-family: monospace;
+  font-size: 0.88rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.key-input::placeholder { color: var(--text3); font-family: 'Sora', sans-serif; font-size: 0.82rem; }
+.key-input:focus { border-color: var(--accent); }
+.key-eye {
+  position: absolute; right: 12px; top: 50%;
+  transform: translateY(-50%);
+  background: none; border: none;
+  color: var(--text3); font-size: 1rem; cursor: pointer;
+}
+.key-link {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 0.78rem; color: var(--accent);
+  text-decoration: none; margin-bottom: 16px;
+}
+.key-link:hover { text-decoration: underline; }
+.key-error { font-size: 0.78rem; color: var(--red); margin-bottom: 12px; display: none; }
+.sheet-actions { display: flex; gap: 10px; }
+.sheet-cancel {
+  flex: 0 0 auto;
+  padding: 14px 18px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--r2);
+  color: var(--text2);
+  font-family: 'Sora', sans-serif;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.sheet-cancel:active { background: var(--bg4); }
+.sheet-save {
+  flex: 1;
+  padding: 14px;
+  background: var(--accent);
+  border: none;
+  border-radius: var(--r2);
+  color: #0e0e11;
+  font-family: 'Sora', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.sheet-save:active { transform: scale(0.97); }
+
+/* ── DETAIL SHEET ── */
+.detail-sheet-body { padding: 0 20px 4px; }
+.detail-sheet-body img {
+  width: 100%; border-radius: var(--r);
+  max-height: 200px; object-fit: cover;
+  margin-bottom: 14px;
+}
+.detail-row { margin-bottom: 12px; }
+.detail-lbl { font-size: 0.65rem; color: var(--text3); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 3px; }
+.detail-val { font-size: 0.88rem; color: var(--text2); }
+.detail-val strong { color: var(--text); }
+.detail-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.detail-conf-bar {
+  height: 5px; background: var(--bg4);
+  border-radius: 3px; overflow: hidden; margin-top: 5px;
+}
+.detail-conf-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  border-radius: 3px;
+}
+</style>
+</head>
+<body>
+
+</div>
+
+<!-- HEADER -->
+<div class="app-header">
+  <div class="app-title">Art<span>Desc</span></div>
+</div>
+
+<!-- ══════════ HOME ══════════ -->
+<div id="page-home" class="page active pb">
+  <div class="hero-section">
+    <div class="hero-greeting">San'at Tahlilchisi</div>
+    <div class="hero-title">Rasmingizni<br>tahlil qiling</div>
+    <div class="hero-sub">Rasm yuklang — tizim san'at asari, muallif va uslub haqida aniq ma'lumot beradi</div>
+  </div>
+
+  <div style="padding: 0 20px;">
+    <img id="homePreviewImg" class="home-preview" src="" alt="">
+    <div class="upload-zone" id="homeUploadArea"
+      onclick="document.getElementById('homeFileInput').click()"
+      ondragover="handleDragOver(event)" ondragleave="handleDragLeave()" ondrop="handleDrop(event)">
+      <div class="upload-zone-icon">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+      </div>
+      <h3 id="homeUploadText">Rasm yuklash</h3>
+      <p>Bosing yoki tasvirni shu yerga torting</p>
+    </div>
+    <input type="file" id="homeFileInput" accept="image/*" onchange="handleFileSelect(event)" style="display:none">
+    <div id="homeError" class="error-banner"></div>
+  </div>
+
+  <div class="section-label" style="margin-top:8px">Tahlil qilinganlar</div>
+  <div class="art-feed" id="recentList"></div>
+
+  <button class="primary-btn" onclick="analyzeArt()" id="analyzeBtn" disabled>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    Tahlil qilish
+  </button>
+
+</div>
+
+<!-- ══════════ UPLOAD ══════════ -->
+<div id="page-upload" class="page pb">
+  <div class="upload-page">
+    <div class="page-section-title">Rasm yuklash</div>
+
+    <div>
+      <div class="section-label" style="padding:0 0 8px">Yuklash usuli</div>
+      <div class="seg-control">
+        <button class="seg-btn active" id="m1" onclick="switchMethod('gallery')">🖼 Galereya</button>
+        <button class="seg-btn" id="m2" onclick="switchMethod('camera')">📷 Kamera</button>
+        <button class="seg-btn" id="m3" onclick="switchMethod('url')">🔗 URL</button>
+      </div>
+    </div>
+
+    <div id="uploadPreviewCard">
+      <div class="section-label" style="padding:0 0 8px">Ko'rinish</div>
+      <div class="preview-zone" onclick="triggerUpload()" id="previewBox">
+        <div class="preview-empty">
+          <div class="preview-empty-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 19V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2zM8.5 13.5l2.5 3 3.5-4.5 4.5 6H5l3.5-4.5z"/></svg>
+          </div>
+          <p><strong>Rasm tanlanmagan</strong>Bosing va tanlang</p>
+        </div>
+      </div>
+      <input type="file" id="uploadFileInput" accept="image/*" onchange="handleUploadPageFile(event)" style="display:none">
+      <input type="file" id="cameraInput" accept="image/*" capture="environment" onchange="handleUploadPageFile(event)" style="display:none">
+    </div>
+
+    <div id="urlCard" style="display:none">
+      <div class="section-label" style="padding:0 0 8px">Rasm URL manzili</div>
+      <input type="url" class="url-field" id="urlInput" placeholder="https://example.com/rasm.jpg" oninput="handleUrlInput()">
+    </div>
+
+    <div id="uploadError" class="error-banner"></div>
+
+    <button class="primary-btn" id="uploadAnalyzeBtn" onclick="analyzeFromUploadPage()" disabled style="margin:0;width:100%">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      Tahlil qilish
+    </button>
+  </div>
+</div>
+
+<!-- ══════════ RESULT ══════════ -->
+<div id="page-result" class="page pb" style="display:none">
+  <div class="result-hero">
+    <img id="resultImage" class="result-hero-img" src="" alt="">
+    <div class="result-hero-overlay"></div>
+    <div class="result-hero-badge" id="rConfBadge">—%</div>
+  </div>
+
+  <div class="result-body" style="padding-top:12px">
+    <div class="result-main-title" id="rTitle">—</div>
+    <div class="result-artist-line"><span id="rArtist">—</span> &nbsp;·&nbsp; <span id="rYear">—</span></div>
+
+    <div class="info-chips">
+      <div class="info-chip"><div class="chip-label">Uslub</div><div class="chip-val" id="rStyle">—</div></div>
+      <div class="info-chip"><div class="chip-label">Texnika</div><div class="chip-val" id="rTech">—</div></div>
+    </div>
+
+    <div class="result-card">
+      <div class="result-card-label">Tavsif</div>
+      <div class="result-card-text" id="rDesc">—</div>
+    </div>
+
+    <div class="result-card">
+      <div class="result-card-label">Muzey / Joylashuv</div>
+      <div class="result-card-text" id="rMuseum">—</div>
+    </div>
+
+    <div class="result-card">
+      <div class="result-card-label">Teglar</div>
+      <div class="tags-row" id="rTags"></div>
+    </div>
+
+    <div class="result-card">
+      <div class="result-card-label">Ishonch darajasi</div>
+      <div class="conf-row">
+        <div class="conf-num" id="rConf">—</div>
+        <div class="conf-bar-wrap">
+          <div class="conf-bar"><div class="conf-fill" id="rConfBar" style="width:0%"></div></div>
+          <div class="conf-label">Aniqlik ko'rsatkichi</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="height:4px"></div>
+    <button class="primary-btn" onclick="saveToHistory()" style="margin:0;width:100%">
+      💾 &nbsp;Tarixga saqlash
+    </button>
+    <button class="secondary-btn" onclick="goPage('upload')" style="margin:8px 0 0;width:100%">
+      ← &nbsp;Yangi tahlil
+    </button>
+    <div style="height:12px"></div>
+  </div>
+</div>
+
+<!-- ══════════ HISTORY ══════════ -->
+<div id="page-history" class="page pb history-page">
+  <div class="history-hero-section">
+    <div class="history-header-title">Tarix</div>
+    <div class="history-sub">Tahlil qilingan san'at asarlari</div>
+  </div>
+  <div class="history-feed" id="historyList"></div>
+</div>
+
+<!-- ══════════ SETTINGS ══════════ -->
+<div id="page-settings" class="page pb">
+  <div style="padding:20px 20px 8px">
+    <div class="history-header-title">Sozlamalar</div>
+    <div class="history-sub">Ilova parametrlari</div>
+  </div>
+
+  <div style="padding:8px 16px;display:flex;flex-direction:column;gap:10px">
+
+    <!-- API KEY CARD -->
+    <div style="background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:16px">
+      <div style="position:relative;margin-bottom:10px">
+        <input type="password" id="settingsKeyInput" class="key-input" placeholder="sk-..." autocomplete="off"
+          style="padding-right:44px">
+        <button class="key-eye" onclick="toggleSettingsKeyVis()">👁</button>
+      </div>
+      <div class="key-error" id="settingsKeyError"></div>
+      <button onclick="saveSettingsKey()" style="width:100%;padding:13px;background:var(--accent);color:#fff;border:none;border-radius:var(--r2);font-family:'Sora',sans-serif;font-size:0.9rem;font-weight:600;cursor:pointer;transition:opacity 0.15s" onmousedown="this.style.opacity=0.85" onmouseup="this.style.opacity=1">
+        Saqlash
+      </button>
+    </div>
+
+    <!-- CLEAR HISTORY -->
+    <div style="background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:18px">
+      <div style="display:flex;align-items:center;gap:10px">
+        <div style="width:36px;height:36px;background:var(--red-dim);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+        </div>
+        <div style="flex:1">
+          <div style="font-weight:600;font-size:0.92rem">Tarixni tozalash</div>
+          <div style="font-size:0.75rem;color:var(--text2);margin-top:1px" id="historyCount">0 ta tahlil saqlangan</div>
+        </div>
+        <button onclick="clearHistory()" style="padding:8px 14px;background:var(--red-dim);color:var(--red);border:1px solid rgba(192,57,43,0.2);border-radius:10px;font-family:'Sora',sans-serif;font-size:0.8rem;font-weight:600;cursor:pointer">
+          Tozalash
+        </button>
+      </div>
+    </div>
+
+
+  </div>
+</div>
+
+
+<!-- ══════════ LOADING ══════════ -->
+<div class="loading-overlay" id="loading">
+  <div class="loading-ring"></div>
+  <div class="loading-title">Tahlil qilinmoqda</div>
+  <div class="loading-sub">Bir oz kuting...</div>
+  <div class="loading-steps">
+    <div class="lstep" id="ls1"><div class="lstep-dot"></div>Rasm tayyorlanmoqda</div>
+    <div class="lstep" id="ls2"><div class="lstep-dot"></div>Rasm tahlil qilinmoqda</div>
+    <div class="lstep" id="ls3"><div class="lstep-dot"></div>San'at asari aniqlanmoqda</div>
+    <div class="lstep" id="ls4"><div class="lstep-dot"></div>Natija tayyorlanmoqda</div>
+  </div>
+</div>
+
+<!-- ══════════ API KEY SHEET ══════════ -->
+<div class="modal-backdrop" id="apikeyModal" onclick="handleBackdropClick(event)">
+  <div class="bottom-sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <div class="sheet-title">🔑 API Kalit</div>
+      <button class="sheet-close" onclick="closeApiKeyModal()">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div class="key-input-wrap">
+        <input class="key-input" type="password" id="apikeyInput" placeholder="sk-..." autocomplete="off">
+        <button class="key-eye" onclick="toggleKeyVisibility()">👁</button>
+      </div>
+      <div class="key-error" id="apikeyError"></div>
+      <div class="sheet-actions">
+        <button class="sheet-cancel" onclick="closeApiKeyModal()">Bekor</button>
+        <button class="sheet-save" onclick="submitApiKey()">Saqlash</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ DETAIL SHEET ══════════ -->
+<div class="modal-backdrop" id="detailModal" onclick="handleDetailBackdrop(event)">
+  <div class="bottom-sheet" style="max-height:85vh;overflow-y:auto">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <div class="sheet-title" id="detailTitle">Asar</div>
+      <button class="sheet-close" onclick="closeDetailModal()">✕</button>
+    </div>
+    <div class="detail-sheet-body" id="detailBody"></div>
+  </div>
+</div>
+
+<!-- ══════════ TAB BAR ══════════ -->
+<div class="tab-bar">
+  <button class="tab-btn active" id="bn-home" onclick="goPage('home')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+      <polyline points="9 22 9 12 15 12 15 22"/>
+    </svg>
+    <div class="tab-pill"></div>
+    Bosh
+  </button>
+  <button class="tab-btn" id="bn-upload" onclick="goPage('upload')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <polyline points="16 16 12 12 8 16"/>
+      <line x1="12" y1="12" x2="12" y2="21"/>
+      <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/>
+    </svg>
+    <div class="tab-pill"></div>
+    Yuklash
+  </button>
+  <button class="tab-btn" id="bn-history" onclick="goPage('history')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <circle cx="12" cy="12" r="10"/>
+      <polyline points="12 6 12 12 16 14"/>
+    </svg>
+    <div class="tab-pill"></div>
+    Tarix
+  </button>
+  <button class="tab-btn" id="bn-settings" onclick="goPage('settings')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <circle cx="12" cy="12" r="3"/>
+      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+    </svg>
+    <div class="tab-pill"></div>
+    Sozlamalar
+  </button>
+</div>
+
+<script>
+// ── DATA ──
+const ARTWORKS = [];
+
+let currentImageDataUrl = null;
+let currentImageBase64 = null;
+let currentImageMimeType = 'image/jpeg';
+let currentResult = null;
+let selectedMethod = 'gallery';
+let historyData = [];
+try { historyData = JSON.parse(localStorage.getItem('artdesc_history') || '[]'); } catch(e) { historyData = []; }
+
+
+
+// ── API KEY ──
+function getApiKey() { return localStorage.getItem('artdesc_oai_key') || ''; }
+function saveApiKey(k) { localStorage.setItem('artdesc_oai_key', k); }
+
+function updateKeyDot() { /* no header dot */ }
+
+function showApiKeyModal() {
+  document.getElementById('apikeyInput').value = getApiKey();
+  document.getElementById('apikeyError').style.display = 'none';
+  document.getElementById('apikeyModal').classList.add('show');
+  setTimeout(() => document.getElementById('apikeyInput').focus(), 300);
+}
+function closeApiKeyModal() { document.getElementById('apikeyModal').classList.remove('show'); }
+function handleBackdropClick(e) { if (e.target === document.getElementById('apikeyModal')) closeApiKeyModal(); }
+
+function toggleKeyVisibility() {
+  const inp = document.getElementById('apikeyInput');
+  inp.type = inp.type === 'password' ? 'text' : 'password';
+}
+
+function submitApiKey() {
+  const val = document.getElementById('apikeyInput').value.trim();
+  const errEl = document.getElementById('apikeyError');
+  if (!val) { errEl.textContent = "Kalit bo'sh bo'lishi mumkin emas."; errEl.style.display='block'; return; }
+  if (!val.startsWith('sk-')) { errEl.textContent = "Kalit noto'g'ri. 'sk-' bilan boshlanishi kerak."; errEl.style.display='block'; return; }
+  saveApiKey(val); updateKeyDot(); closeApiKeyModal();
+  if (window._pendingAnalysis) { const fn = window._pendingAnalysis; window._pendingAnalysis = null; fn(); }
+}
+
+// ── NAV ──
+function goPage(page) {
+  document.querySelectorAll('.page').forEach(p => { p.classList.remove('active'); p.style.display='none'; });
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  const el = document.getElementById('page-'+page);
+  if (el) { el.style.display='block'; requestAnimationFrame(() => el.classList.add('active')); }
+  const bnMap = {home:'bn-home',upload:'bn-upload',history:'bn-history',result:'bn-upload',settings:'bn-settings'};
+  document.getElementById(bnMap[page]||'bn-home')?.classList.add('active');
+  if (page==='home') renderRecent();
+  if (page==='history') renderHistory();
+  if (page==='settings') renderSettings();
+  window.scrollTo(0,0);
+}
+
+// ── FILE HANDLING ──
+function handleDragOver(e) { e.preventDefault(); document.getElementById('homeUploadArea').classList.add('dragover'); }
+function handleDragLeave() { document.getElementById('homeUploadArea').classList.remove('dragover'); }
+function handleDrop(e) {
+  e.preventDefault(); handleDragLeave();
+  const f = e.dataTransfer.files[0];
+  if (f && f.type.startsWith('image/')) readImageFile(f,'home');
+}
+function handleFileSelect(e) { const f=e.target.files[0]; if(f) readImageFile(f,'home'); }
+function handleUploadPageFile(e) { const f=e.target.files[0]; if(f) readImageFile(f,'upload'); }
+
+function readImageFile(file, ctx) {
+  currentImageMimeType = file.type || 'image/jpeg';
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const dataUrl = ev.target.result;
+    currentImageDataUrl = dataUrl;
+    currentImageBase64 = dataUrl.split(',')[1];
+    if (ctx==='home') {
+      const prev = document.getElementById('homePreviewImg');
+      prev.src = dataUrl; prev.style.display='block';
+      document.getElementById('homeUploadText').textContent = '✓ Rasm tanlandi';
+      document.getElementById('analyzeBtn').disabled = false;
+      hideError('homeError');
+    } else {
+      document.getElementById('previewBox').innerHTML = `<img src="${dataUrl}" style="max-width:100%;max-height:260px;object-fit:contain;border-radius:16px">`;
+      document.getElementById('uploadAnalyzeBtn').disabled = false;
+      hideError('uploadError');
+    }
+  };
+  reader.readAsDataURL(file);
+}
+
+function triggerUpload() {
+  const inp = document.getElementById('uploadFileInput');
+  selectedMethod==='camera' ? inp.setAttribute('capture','environment') : inp.removeAttribute('capture');
+  inp.click();
+}
+
+function switchMethod(m) {
+  selectedMethod = m;
+  ['m1','m2','m3'].forEach(id => document.getElementById(id).classList.remove('active'));
+  document.getElementById({gallery:'m1',camera:'m2',url:'m3'}[m]).classList.add('active');
+  document.getElementById('urlCard').style.display = m==='url' ? 'block' : 'none';
+  document.getElementById('uploadPreviewCard').style.display = m==='url' ? 'none' : 'block';
+  if (m==='camera') {
+    document.getElementById('cameraInput').click();
+  }
+}
+
+function handleUrlInput() {
+  const url = document.getElementById('urlInput').value.trim();
+  if (url) { currentImageDataUrl=url; currentImageBase64=null; document.getElementById('uploadAnalyzeBtn').disabled=false; }
+}
+
+// ── AI ──
+const SYS = `Siz san'at asarlarini tahlil qiluvchi mutaxassis sun'iy intellektsiz.
+Foydalanuvchi yuborgan rasmni ko'rib, FAQAT quyidagi JSON formatda javob bering.
+Hech qanday qo'shimcha matn, izoh, markdown, backtick yo'q. Faqat JSON:
+
+{"title":"Asar nomi","artist":"Rassom ismi","year":"Yaratilgan yil","style":"Badiiy uslub","technique":"Texnika va material","museum":"Muzey yoki joylashuv (noma'lum bo'lsa Noma'lum deb yozing)","description":"Asar haqida batafsil O'zbekcha tavsif 2-3 jumla","tags":["teg1","teg2","teg3","teg4","teg5"],"confidence":85}
+
+Qoidalar:
+- Mashhur san'at asari bo'lsa, aniq to'g'ri ma'lumot bering
+- Oddiy foto yoki san'at asari emas deb hisoblasangiz, title="Aniqlanmadi" deb yozing va confidence past qo'ying
+- confidence 0-100 orasida bo'lsin
+- Barcha qiymatlar O'zbek tilida bo'lsin
+- FAQAT JSON, boshqa hech narsa yo'q`;
+
+async function callAI(base64, mime, url) {
+  const apiKey = getApiKey();
+  if (!apiKey) {
+    hideLoading();
+    return new Promise((resolve, reject) => {
+      window._pendingAnalysis = async () => {
+        showLoading(); step(1);
+        try { resolve(await callAI(base64, mime, url)); }
+        catch(err) { reject(err); }
+      };
+      showApiKeyModal();
+      reject(new Error('NOKEY'));
+    });
+  }
+
+  const imgContent = base64
+    ? { type:"image_url", image_url:{ url:`data:${mime};base64,${base64}` } }
+    : { type:"image_url", image_url:{ url } };
+
+  const res = await fetch("https://api.openai.com/v1/chat/completions", {
+    method:"POST",
+    headers:{ "Content-Type":"application/json", "Authorization":`Bearer ${apiKey}` },
+    body: JSON.stringify({
+      model:"gpt-4o", max_tokens:1000,
+      messages:[
+        { role:"system", content:SYS },
+        { role:"user", content:[imgContent,{type:"text",text:"Bu rasmni tahlil qiling."}] }
+      ]
+    })
+  });
+
+  if (!res.ok) {
+    const e = await res.json();
+    if (res.status===401||res.status===403) {
+      localStorage.removeItem('artdesc_oai_key'); updateKeyDot();
+      throw new Error("Kalit noto'g'ri. ⚙️ tugmasidan qayta kiriting.");
+    }
+    throw new Error(e.error?.message || `Server xatosi (${res.status})`);
+  }
+
+  const data = await res.json();
+  const raw = (data.choices[0].message.content||'').replace(/```json|```/g,'').trim();
+  return JSON.parse(raw);
+}
+
+function step(n) { for(let i=1;i<=4;i++) document.getElementById('ls'+i).classList.toggle('done',i<=n); }
+function delay(ms) { return new Promise(r=>setTimeout(r,ms)); }
+async function analyzeArt() { await runAnalysis('homeError'); }
+async function analyzeFromUploadPage() { await runAnalysis('uploadError'); }
+
+async function runAnalysis(errId) {
+  if (!currentImageDataUrl && !currentImageBase64) return;
+  showLoading(); step(1);
+  try {
+    await delay(500); step(2);
+    const result = await callAI(currentImageBase64, currentImageMimeType, currentImageDataUrl);
+    step(3); await delay(400); step(4); await delay(300);
+    hideLoading();
+    currentResult = { art:result, imgSrc:currentImageDataUrl };
+    displayResult(result, currentImageDataUrl);
+  } catch(err) {
+    if (err.message==='NOKEY') return;
+    hideLoading(); showError(errId, '⚠️ '+err.message);
+  }
+}
+
+function displayResult(art, imgSrc) {
+  document.getElementById('resultImage').src = imgSrc;
+  document.getElementById('rTitle').textContent = art.title||'—';
+  document.getElementById('rArtist').textContent = art.artist||'—';
+  document.getElementById('rYear').textContent = art.year||'—';
+  document.getElementById('rStyle').textContent = art.style||'—';
+  document.getElementById('rTech').textContent = art.technique||'—';
+  document.getElementById('rMuseum').textContent = art.museum||"Noma'lum";
+  document.getElementById('rDesc').textContent = art.description||'—';
+  document.getElementById('rConf').textContent = (art.confidence||0)+'%';
+  document.getElementById('rConfBadge').textContent = (art.confidence||0)+'%';
+  document.getElementById('rTags').innerHTML = (art.tags||[]).map(t=>`<span class="app-tag">${t}</span>`).join('');
+  setTimeout(()=>{ document.getElementById('rConfBar').style.width=(art.confidence||0)+'%'; },150);
+  goPage('result');
+}
+
+function saveToHistory() {
+  if (!currentResult) return;
+  historyData.unshift({...currentResult.art, imageUrl:currentResult.imgSrc, savedAt:new Date().toLocaleString('uz')});
+  try { localStorage.setItem('artdesc_history', JSON.stringify(historyData.slice(0,30))); } catch(e){}
+  renderRecent();
+  const btn = event.target;
+  btn.textContent='✅  Saqlandi!'; btn.disabled=true;
+  setTimeout(()=>{ btn.textContent='💾 \u00A0Tarixga saqlash'; btn.disabled=false; },2000);
+}
+
+// ── RENDER ──
+function renderRecent() {
+  const list = document.getElementById('recentList');
+  if (!list) return;
+  if (!historyData.length) {
+    list.innerHTML='<div class="empty-view" style="padding:40px 20px"><div class="empty-icon">🖼</div><p>Hali tahlil qilingan asar yo\'q.<br>Rasm yuklang va tahlil qiling!</p></div>';
+    return;
+  }
+  list.innerHTML = historyData.map((art,i)=>`
+    <div class="art-row" onclick="openHistoryDetail(${i})">
+      <img class="art-row-thumb" src="${art.imageUrl}" alt="${art.title||''}" onerror="this.style.background='#e8f5ee'">
+      <div class="art-row-info">
+        <div class="art-row-name">${art.title||"Noma'lum"}</div>
+        <div class="art-row-meta">${art.artist||'—'}${art.year?' · '+art.year:''}</div>
+      </div>
+      <div class="art-row-chevron">›</div>
+    </div>
+    ${i < historyData.length-1 ? '<div class="divider"></div>' : ''}`).join('');
+}
+
+function renderHistory() {
+  const list = document.getElementById('historyList');
+  if (!historyData.length) {
+    list.innerHTML=`<div class="empty-view"><div class="empty-icon">🎨</div><p>Hali hech qanday tahlil saqlanmagan.<br>Rasm yuklang va tahlil qiling!</p></div>`;
+    return;
+  }
+  list.innerHTML = historyData.map((art,i)=>`
+    <div class="history-row" onclick="openHistoryDetail(${i})">
+      <img class="history-thumb" src="${art.imageUrl}" alt="${art.title||''}" onerror="this.style.background='#26262f'">
+      <div class="history-info">
+        <div class="history-name">${art.title||"Noma'lum"}</div>
+        <div class="history-meta">${art.artist||'—'}${art.year?' · '+art.year:''}</div>
+        <div class="history-date">${art.savedAt||''}</div>
+      </div>
+      <div class="history-badge">${art.confidence||0}%</div>
+    </div>
+    ${i < historyData.length-1 ? '<div class="divider"></div>' : ''}`).join('');
+}
+
+function openDetail(id) { /* unused */ }
+function openHistoryDetail(i) { const art=historyData[i]; if(art) showDetail(art,art.imageUrl); }
+
+function showDetail(art, imgSrc) {
+  document.getElementById('detailTitle').textContent = art.title||'Asar';
+  document.getElementById('detailBody').innerHTML=`
+    <img src="${imgSrc}" onerror="this.style.minHeight='80px';this.style.background='#26262f'">
+    <div class="detail-row"><div class="detail-lbl">Rassom · Yil</div><div class="detail-val"><strong>${art.artist||'—'}</strong> &nbsp;·&nbsp; ${art.year||'—'}</div></div>
+    <div class="detail-row"><div class="detail-lbl">Uslub · Texnika</div><div class="detail-val">${art.style||'—'} · ${art.technique||'—'}</div></div>
+    ${art.museum?`<div class="detail-row"><div class="detail-lbl">Muzey</div><div class="detail-val">${art.museum}</div></div>`:''}
+    <div class="detail-row"><div class="detail-lbl">Tavsif</div><div class="detail-val" style="font-size:0.85rem;line-height:1.65">${art.description||'—'}</div></div>
+    ${art.tags?`<div class="detail-tags">${art.tags.map(t=>`<span class="app-tag">${t}</span>`).join('')}</div>`:''}
+    <div class="detail-row">
+      <div class="detail-lbl">Ishonch darajasi</div>
+      <div class="detail-val"><strong style="color:var(--accent)">${art.confidence||0}%</strong></div>
+      <div class="detail-conf-bar"><div class="detail-conf-fill" style="width:${art.confidence||0}%"></div></div>
+    </div>
+    <div style="height:8px"></div>`;
+  document.getElementById('detailModal').classList.add('show');
+}
+
+function handleDetailBackdrop(e) { if(e.target===document.getElementById('detailModal')) closeDetailModal(); }
+function closeDetailModal() { document.getElementById('detailModal').classList.remove('show'); }
+function showLoading() { document.getElementById('loading').classList.add('show'); step(0); }
+function hideLoading() { document.getElementById('loading').classList.remove('show'); }
+function showError(id,msg) { const el=document.getElementById(id); if(el){el.textContent=msg;el.style.display='block';} }
+function hideError(id) { const el=document.getElementById(id); if(el) el.style.display='none'; }
+
+
+// ── SETTINGS ──
+function renderSettings() {
+  const inp = document.getElementById('settingsKeyInput');
+  const badge = document.getElementById('settingsKeyBadge');
+  const key = getApiKey();
+  if (inp) inp.value = key;
+  if (badge) {
+    if (key) {
+      badge.textContent = 'Kiritilgan';
+      badge.style.background = 'var(--green-dim)';
+      badge.style.color = 'var(--green)';
+    } else {
+      badge.textContent = 'Kiritilmagan';
+      badge.style.background = 'var(--red-dim)';
+      badge.style.color = 'var(--red)';
+    }
+  }
+  const cnt = document.getElementById('historyCount');
+  if (cnt) cnt.textContent = historyData.length + ' ta tahlil saqlangan';
+}
+
+function toggleSettingsKeyVis() {
+  const inp = document.getElementById('settingsKeyInput');
+  inp.type = inp.type === 'password' ? 'text' : 'password';
+}
+
+function saveSettingsKey() {
+  const val = document.getElementById('settingsKeyInput').value.trim();
+  const errEl = document.getElementById('settingsKeyError');
+  if (!val) { errEl.textContent = "Kalit bo'sh bo'lishi mumkin emas."; errEl.style.display='block'; return; }
+  if (!val.startsWith('sk-')) { errEl.textContent = "Kalit noto'g'ri. 'sk-' bilan boshlanishi kerak."; errEl.style.display='block'; return; }
+  errEl.style.display = 'none';
+  saveApiKey(val);
+  renderSettings();
+  const btn = event.target;
+  btn.textContent = '✓ Saqlandi!';
+  setTimeout(() => { btn.textContent = 'Saqlash'; }, 2000);
+  if (window._pendingAnalysis) { const fn = window._pendingAnalysis; window._pendingAnalysis = null; fn(); }
+}
+
+function clearHistory() {
+  if (!historyData.length) return;
+  if (!confirm('Barcha tarix o\'chirilsinmi?')) return;
+  historyData = [];
+  try { localStorage.removeItem('artdesc_history'); } catch(e){}
+  renderSettings();
+  renderHistory();
+  renderRecent();
+}
+
+// ── INIT ──
+updateKeyDot();
+renderRecent();
+goPage('home');
+if (!getApiKey()) setTimeout(() => goPage('settings'), 900);
+</script>
+</body>
+</html>
